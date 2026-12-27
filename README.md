@@ -1,25 +1,15 @@
-## Hi there 👋
+# Hi, I'm Siddharth Reddy
 
-- My name is Siddharth, and I'm an IIT Dhanbad trained computer scientist interested in all things Python & Data Science!
-- 🔭 I recently built a program that helps you level up in real life!! , check it out [here](https://grindirl.netlify.app/)
-- 🌱 I’m currently perfecting  data structures and algorithms , machine learning , deep learning .
+I studied computer science at IIT Dhanbad. I like building tools for things I do every day and running small experiments on how language models behave.
 
+## Things I've built
 
+- [Chipmunk](https://github.com/itsbsiddharth/chipmunk) lets me collect screenshots, files and notes while I work, then send them together in one prompt.
+- [ChatGPT Account Switcher](https://github.com/itsbsiddharth/chatgpt-account-switcher) puts account switching and usage limits in the Windows system tray.
+- [Grind IRL](https://github.com/itsbsiddharth/leveling-up-IRL) turns time spent studying and exercising into XP. Distractions cost HP.
+- [Distributed shared memory](https://github.com/itsbsiddharth/project-5) is a Python project where several processes share a key-value store over TCP.
 
-  
-<!--
-**itsbsiddharth/itsbsiddharth** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+## Two questions I've been exploring
 
-Here are some ideas to get you started:
-
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
-👯 I’m looking to collaborate on YouTube videos!
-Send ideas to business@keithgalli.com
--->
+- [Does the ending of a conversation change how a model rates the whole thing?](https://github.com/itsbsiddharth/The-Colonoscopy-Test-Peak-End-Bias)
+- [When GPT-3.5 is asked to lie, do its response time and token count change?](https://github.com/itsbsiddharth/Detecting-Deception-in-GPT-3.5-turbo--A-MetadataBasedApproach)
