@@ -1,6 +1,6 @@
-[![bsid](bsid.svg)](https://bsid.dev/)
+[![bsid](bsid.svg?v=2)](https://bsid.dev/)
 
-My brother Rakesh and I called our hackathon team **onlyW**. I [keep the Ls up too](https://bsid.dev/).
+My brother Rakesh and I called our hackathon team **onlyW**. I keep the Ls up too.
 
 We asked GPT-3.5 to lie and got answers about half as long as when we asked it to tell the truth. We came third in London. Then I tried newer models and I couldn’t find a consistent pattern.
 
@@ -17,7 +17,7 @@ We asked GPT-3.5 to lie and got answers about half as long as when we asked it t
 
 - [AI deception hackathon](https://github.com/itsbsiddharth/Detecting-Deception-in-GPT-3.5-turbo--A-MetadataBasedApproach) — The 1,200 responses behind the story above.
 - [How I fit Qwen3-8B on a free 16 GB GPU](https://bsid.dev/blog/8b-on-a-16gb-gpu) — I needed full precision for an interpretability experiment. The weights alone took about 32 GB.
-- [The Colonoscopy Test](https://github.com/itsbsiddharth/The-Colonoscopy-Test-Peak-End-Bias) — I gave Gemini six conversations to rate. The peak and the ending predicted its score slightly better than the average did. Six trials left me guessing.
+- [The Colonoscopy Test](https://github.com/itsbsiddharth/The-Colonoscopy-Test-Peak-End-Bias) — I gave Gemini six conversations to rate. The peak and the ending predicted its score slightly better than the average did. The difference was too small to call.
 
 ### Systems & competitive programming
 
