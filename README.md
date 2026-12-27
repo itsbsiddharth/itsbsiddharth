@@ -9,8 +9,8 @@ We asked GPT-3.5 to lie and got answers about half as long as when we asked it t
 ### Apps & extensions
 
 - **[Chipmunk](https://github.com/itsbsiddharth/chipmunk)** — I collect screenshots as I debug, annotate each one, then paste the whole sequence into a single prompt. [Watch it work](https://chipmunk.bsid.dev/#video)
-- **[ChatGPT Account Switcher](https://github.com/itsbsiddharth/chatgpt-account-switcher)** — Press <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>U</kbd> on Windows to see how much usage you have left across accounts.
-- **[Stable Autofill](https://github.com/itsbsiddharth/stable-autofill)** — I got tired of typing my education and work history into every job application. Now I press <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>F</kbd>.
+- **[ChatGPT Account Switcher](https://github.com/itsbsiddharth/chatgpt-account-switcher)** — Press <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>U</kbd> on Windows to see how much usage you have left across accounts. [Try the demo](https://chatgpt-account-switcher.vercel.app/)
+- **[Stable Autofill](https://github.com/itsbsiddharth/stable-autofill)** — I got tired of typing my education and work history into every job application. Now I press <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>F</kbd>. [Try the demo](https://stable-autofill.vercel.app/)
 - **[Leveling Up IRL](https://github.com/itsbsiddharth/leveling-up-IRL)** — I gave my study timer an HP bar. More than 30 people at college tried it. [Play](https://grindirl.netlify.app/)
 - **[NeetCode Versus Companion](https://chromewebstore.google.com/detail/aiehphgmeghfmhjahcgfmmhnlfdmeogl)** — Rakesh and I built this one for 1v1s. It tells you when you've got a match and who you're up against.
 
