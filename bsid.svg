@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 82" width="760" height="82" role="img" aria-label="bsid">
 <rect width="760" height="82" rx="12" fill="#0b1020"/>
+<g fill="#f79933"><path d="M163 48L620 39 490 45 600 47 490 50Z"/><path d="M390 24L639 32 548 32Z"/><path d="M347 66L619 54 529 56Z"/><path d="M699 33L750 18 710 33Z"/><path d="M695 55L732 62 716 56Z"/></g>
 <path stroke="#96a6d0" d="M172 18h4m-2 -2v4"/>
 <path stroke="#96a6d0" d="M226 56h4m-2 -2v4"/>
 <path stroke="#96a6d0" d="M289 33h4m-2 -2v4"/>
@@ -13,12 +14,6 @@
 <path stroke="#96a6d0" d="M199 37h4m-2 -2v4"/>
 <path stroke="#96a6d0" d="M343 51h4m-2 -2v4"/>
 <path stroke="#96a6d0" d="M491 38h4m-2 -2v4"/>
-<path fill="none" stroke="#ff657a" stroke-width="4" d="M154 44 H296 l12 -8 h114 l14 8 h110 l22 -14 h97"/>
-<path fill="none" stroke="#ff9e54" stroke-width="4" d="M154 48 H296 l12 -8 h114 l14 8 h110 l22 -14 h97"/>
-<path fill="none" stroke="#ffda69" stroke-width="4" d="M154 52 H296 l12 -8 h114 l14 8 h110 l22 -14 h97"/>
-<path fill="none" stroke="#67dda1" stroke-width="4" d="M154 56 H296 l12 -8 h114 l14 8 h110 l22 -14 h97"/>
-<path fill="none" stroke="#57b9ff" stroke-width="4" d="M154 60 H296 l12 -8 h114 l14 8 h110 l22 -14 h97"/>
-<path fill="none" stroke="#ab91ff" stroke-width="4" d="M154 64 H296 l12 -8 h114 l14 8 h110 l22 -14 h97"/>
 <path fill="#ffc46b" d="M666 9l6 20 20-8-13 17 18 11-23 2 4 21-12-17-13 17 4-21-22-2 17-11-13-17 21 8z"/><circle cx="666" cy="41" r="8" fill="#fff6e0"/>
 <path fill="#f7f3e8" d="M24 23h5v5h-5z"/>
 <path fill="#f7f3e8" d="M24 28h5v5h-5z"/>
