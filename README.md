@@ -12,7 +12,6 @@ We asked GPT-3.5 to lie and got answers about half as long as when we asked it t
 - **[ChatGPT Account Switcher](https://github.com/itsbsiddharth/chatgpt-account-switcher)** — Press <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>U</kbd> on Windows to see how much usage you have left across accounts. [Try the demo](https://chatgpt-account-switcher.vercel.app/)
 - **[Stable Autofill](https://github.com/itsbsiddharth/stable-autofill)** — I got tired of typing my education and work history into every job application. Now I press <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>F</kbd>. [Try the demo](https://stable-autofill.vercel.app/)
 - **[Leveling Up IRL](https://github.com/itsbsiddharth/leveling-up-IRL)** — I gave my study timer an HP bar. More than 30 people at college tried it. [Play](https://grindirl.netlify.app/)
-- **[NeetCode Versus Companion](https://chromewebstore.google.com/detail/aiehphgmeghfmhjahcgfmmhnlfdmeogl)** — Rakesh and I built this one for 1v1s. It tells you when you've got a match and who you're up against.
 
 ### Research & hackathons
 
@@ -21,8 +20,8 @@ We asked GPT-3.5 to lie and got answers about half as long as when we asked it t
 - [How I fit Qwen3-8B on a free 16 GB GPU](https://bsid.dev/blog/8b-on-a-16gb-gpu) — I needed full precision for an interpretability experiment. The weights alone took about 32 GB.
 - [The Colonoscopy Test](https://github.com/itsbsiddharth/The-Colonoscopy-Test-Peak-End-Bias) — I gave Gemini six conversations to rate. The peak and the ending predicted its score slightly better than the average did. The difference was too small to call.
 
-### Systems & competitive programming
+### Competitive programming
 
-[Distributed shared memory in Python](https://github.com/itsbsiddharth/project-5) · [C++ solutions and notes](https://github.com/itsbsiddharth/Grimoire) · [NeetCode submissions](https://github.com/itsbsiddharth/neetcode-submissions)
+[C++ solutions and notes](https://github.com/itsbsiddharth/Grimoire) · [NeetCode submissions](https://github.com/itsbsiddharth/neetcode-submissions)
 
 I peaked at 1642 on [Codeforces](https://codeforces.com/profile/itsbsiddharth). [Play me on NeetCode](https://neetcode.io/user/SonicExodia456).
