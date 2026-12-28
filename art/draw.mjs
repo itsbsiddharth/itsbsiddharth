@@ -1,6 +1,7 @@
 // Run with Node. Coordinates are pixels on a 480 by 144 canvas.
 import { writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
+import { drawScreen } from './screen.mjs'
 const out = fileURLToPath(new URL('../assets/', import.meta.url))
 for (const night of [false, true]) {
   let seed = 19423
@@ -44,7 +45,7 @@ for (const night of [false, true]) {
   }
   add(`<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="432" viewBox="0 0 480 144" shape-rendering="crispEdges" role="img">
 <title>bsid.dev at ${night ? 'night' : 'sunrise'}</title>
-<desc>A chipmunk and a mug of coffee beside a glowing terminal, overlooking a mountain lake.</desc>
+<desc>A chipmunk watches a computer by a mountain lake. The screen shows bsid.dev, then a job application filling in and a study session earning XP.</desc>
 <defs>`)
   grad(
     'sky',
@@ -58,15 +59,13 @@ for (const night of [false, true]) {
   add(`<radialGradient id="glow"><stop stop-color="${c('fffcae', 'ffcfbd')}" stop-opacity=".64"/><stop offset="1" stop-color="#ffbe78" stop-opacity="0"/></radialGradient>
 <style>
 @media (prefers-reduced-motion:no-preference){
-.steam{animation:rise 4s steps(5) infinite}
 .star{animation:shine 5s steps(4) infinite}
 .delay{animation-delay:-2.4s}
-.caret{animation:blink 1.6s steps(1) 3}
+.caret{animation:blink 1.4s steps(1) 2}
 .eye{animation:blinkEye 7s steps(1) infinite}
 }
 @keyframes blink{70%{opacity:0}}
 @keyframes blinkEye{48%{opacity:0}50%{opacity:1}}
-@keyframes rise{0%{opacity:0;transform:translateY(3px)}35%,65%{opacity:.85}100%{opacity:0;transform:translateY(-4px)}}
 @keyframes shine{50%{opacity:.22}}
 </style></defs>`)
   rect(0, 0, 480, 88, 'url(#sky)')
@@ -272,28 +271,7 @@ for (const night of [false, true]) {
   for (let i = 0; i < 12; i++) rect(42 + i * 3, 106, 1, 4, ink)
   rect(175, 105, 10, 5, ink)
   rect(177, 106, 6, 2, '#74fbc2')
-  const font = {
-    b: [16, 16, 30, 17, 17, 17, 30],
-    s: [0, 0, 15, 16, 14, 1, 30],
-    i: [2, 0, 6, 2, 2, 2, 7],
-    d: [1, 1, 15, 17, 17, 17, 15],
-    '.': [0, 0, 0, 0, 0, 3, 3],
-    e: [0, 0, 14, 17, 31, 16, 14],
-    v: [0, 0, 17, 17, 17, 10, 4],
-  }
-  let x = 46
-  for (const letter of 'bsid.dev') {
-    let w = letter === 'i' ? 3 : letter === '.' ? 2 : 5,
-      d = ''
-    font[letter].forEach((line, y) => {
-      for (let j = 0; j < w; j++)
-        if (line & (1 << (w - j - 1))) d += `M${x + 3 * j} ${53 + 3 * y}h3v3h-3z`
-    })
-    path(d, '#ffe7b2')
-    x += 3 * (w + 1)
-  }
-  rect(x, 71, 8, 3, '#76f7c8', ' class="caret"')
-  path('M47 83h3v2h2v2h-2v2h-3v-2h2v-2h-2zM56 87h12v2H56z', '#87dcbf')
+  drawScreen({ add, group, end, path, rect })
   // Mechanical keyboard and mouse.
   path('M46 127h137v2h3v3h3v4h-3v2H43v-2h-2v-4h3v-3h2z', ink)
   for (let j = 0; j < 3; j++)
@@ -309,21 +287,13 @@ for (const night of [false, true]) {
   path('M198 134v-5h3v-2h12v2h3v6h-3v1h-13v-2z', ink)
   rect(201, 129, 12, 3, '#967b91')
   rect(206, 128, 2, 3, ink)
-  // Coffee.
-  path('M212 102h25v3h7v13h-9v6h-3v2h-15v-2h-3v-6h-2z', ink)
-  rect(235, 107, 7, 9, '#fab17d')
-  rect(236, 109, 4, 5, shadow)
-  rect(215, 104, 19, 17, '#cf6952')
-  rect(217, 121, 15, 2, '#ae4a46')
-  rect(215, 104, 19, 2, '#ffe3a4')
-  rect(231, 106, 3, 14, '#ffad68')
-  path('M221 111h2v1h1v-1h2v3h-1v1h-1v1h-1v-1h-1v-1h-1z', '#fff2ce')
-  for (let i = 0; i < 2; i++)
-    path(
-      `M${220 + 7 * i} 100v-4h2v-4h-2v-5h2v-3h1v4h-2v3h2v6h-2v3z`,
-      '#ffeec6',
-      i ? ' class="steam delay"' : ' class="steam"',
-    )
+  // An acorn lying on its side.
+  rect(229, 128, 26, 2, shadow)
+  path('M230 116h5v-3h3v-3h8v2h4v5h-2v6h-3v3h-4v3h-10v-2h-3v-8h2zM247 112v-5h3v-2h4v3h-3v4z', ink)
+  path('M230 120h2v-3h4v2h3v3h4v2h-3v3h-9v-2h-1z', '#ed9548')
+  path('M231 120h2v-2h2v3h-2v2h-2z', '#ffe29a')
+  path('M237 115h3v-3h5v2h3v3h-2v4h-4v-2h-3v-2h-2z', '#a45241')
+  rect(240, 112, 5, 2, '#f6b572')
   // A small striped chipmunk.
   const sprite = [
     '                        #######',

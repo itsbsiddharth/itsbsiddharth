@@ -7,7 +7,9 @@ The scene is 480 × 144 pixels. [draw.mjs](draw.mjs) draws it twice, once at sun
 
 The ridgelines, trees and reflections use a seeded random number generator. Run the script again and the same lights come on in the same windows.
 
-GitHub's styles hide one of the two banner links based on the suffix of its URL, `#gh-light-mode-only` or `#gh-dark-mode-only`. The movement comes from CSS inside the SVGs. With reduced motion enabled, the coffee steam, stars and chipmunk stay still.
+The monitor plays two short animations. Stable Autofill fills three fields, then a Leveling Up IRL study session earns 25 XP. [screen.mjs](screen.mjs) draws the letters and controls the timing. After 12 seconds the monitor goes back to `bsid.dev`.
+
+GitHub chooses the banner using `#gh-light-mode-only` and `#gh-dark-mode-only` on the links. The animation runs entirely in SVG and CSS. With reduced motion enabled, the scene stays still.
 
 ## Draw it locally
 
