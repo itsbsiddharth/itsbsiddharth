@@ -1,3 +1,5 @@
+import { orbit, sky, motion } from './orbit.mjs'
+import { windowSeat } from './window.mjs'
 import { writeFileSync } from 'node:fs'
 
 // Codeforces user.rating, from round 916 through round 1112, in contest order.
@@ -23,30 +25,6 @@ const gradient = (id, ...colors) =>
   colors.map((c, i) => `<stop offset="${i / (colors.length - 1)}" stop-color="${c}"/>`).join('') +
   '</linearGradient>'
 
-const motion = `<style>
-@media (prefers-reduced-motion: no-preference) {
-  .train {animation: cross 22s linear -10s infinite}
-  .wisps {animation: drift 48s ease-in-out infinite alternate}
-  .stars {animation: shimmer 4s ease-in-out infinite alternate}
-  .meteor {animation: fall 19s linear -2s infinite}
-  .trace {animation: trace 12s ease-in-out infinite}
-}
-@keyframes cross {from {transform:translate(-540px,205px)} to {transform:translate(1220px,205px)}}
-@keyframes drift {to {transform:translateX(55px)}}
-@keyframes shimmer {to {opacity:.3}}
-@keyframes fall {
-  0%, 23%, 29%, 100% {opacity:0}
-  23% {transform:translate(0,0)}
-  25% {opacity:1}
-  29% {transform:translate(-195px,77px)}
-}
-@keyframes trace {
-  0% {stroke-dashoffset:1}
-  26%,90% {stroke-dashoffset:0;opacity:1}
-  100% {stroke-dashoffset:0;opacity:0}
-}
-</style>`
-
 function render(night, chart = false) {
   let seed = 2158
   const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647
@@ -54,8 +32,8 @@ function render(night, chart = false) {
   const ink = (day, dark) => (night ? dark : day)
   const near = ink('#102f38', '#081629')
   const pine = ink('#0a252b', '#050f20')
-  const rock = ink('#507d85', '#32507a')
-  const snow = ink('#fff8df', '#c3e6f8')
+  const rock = ink('#35555b', '#293952')
+  const snow = ink('#fff8df', '#ffd2a0')
   const light = ink('#ffa84a', '#ffcb74')
   const paper = ink('#fff4cf', '#c4e6fa')
   const out = []
@@ -67,27 +45,21 @@ function render(night, chart = false) {
   add('<defs>')
   add(
     night
-      ? gradient('sky', '#081537', '#224479', '#976a91', '#ffac86', '#ffd79d')
-      : gradient('sky', '#95ced4', '#f8e1b6', '#ffe7b6', '#ffaf7e', '#ffe7b4'),
+      ? gradient('sky', '#060f1b', '#132539', '#475164', '#f89d65', '#ffdc95')
+      : gradient('sky', '#ead6ae', '#fff4d7', '#ffd98c', '#ffaf67', '#ffda8f'),
   )
-  add(gradient('stone', rock, ink('#8ba5a0', '#525782'), ink('#ffe6bf', '#db8e8b')))
+  add(gradient('stone', rock, ink('#8ba5a0', '#3e4357'), ink('#ffe6bf', '#db8e8b')))
   add(
     gradient(
       'haze',
-      ink('#438089', '#283c65'),
-      ink('#9ebcb0', '#846687'),
+      ink('#407071', '#273047'),
+      ink('#9ebcb0', '#715162'),
       ink('#ffe9be', '#e19384'),
     ),
   )
   add(gradient('river', ink('#fbe5af', '#f6a086'), ink('#6aa5a1', '#3b5379')))
   add(
     '<linearGradient id="headlight"><stop stop-color="#ffda95" stop-opacity=".45"/><stop offset="1" stop-color="#ffeab8" stop-opacity="0"/></linearGradient>',
-  )
-  add(
-    `<radialGradient id="halo"><stop stop-color="${paper}" stop-opacity=".55"/><stop offset="1" stop-color="${paper}" stop-opacity="0"/></radialGradient>`,
-  )
-  add(
-    `<filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".61" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>`,
   )
   // A few tree silhouettes are reused at different scales and depths.
   for (let i = 0; i < 4; i++) {
@@ -104,29 +76,8 @@ function render(night, chart = false) {
   }
   add('</defs>')
   add(rect(0, 0, 1200, 338, 'url(#sky)'))
-  const sun = night ? 80 : 108
-  add(dot(342, sun, 138, 'url(#halo)'))
-  add(dot(342, sun, night ? 37 : 52, ink('#ff6c3f', '#fff6d7')))
-  if (night) {
-    add(
-      group(
-        repeat(145, () => dot(int(1200), int(120), [0.5, 0.7, 1][int(3)], '#ebfaff')),
-        'opacity=".75"',
-      ),
-    )
-    add(
-      group(
-        repeat(13, () => path(`M${int(1200)} ${int(104)}l1 4 4 1-4 1-1 4-1-4-4-1 4-1z`, '#fffade')),
-        'class="stars"',
-      ),
-    )
-    add(
-      group(
-        path('M654 60l114 -45 -110 46z', '#fefacf') + dot(654, 60, 2, 'white'),
-        'class="meteor" opacity="0"',
-      ),
-    )
-  }
+  add(sky(night))
+  add(group(orbit(night), 'transform="translate(343 136)"'))
   function cloud(x, y, w, h) {
     const d =
       'M0 0Q40 -2 51 -4T84 -6Q112 -17 130 -12Q146 -13 160 -8Q166 -9 180 -6L250 -4L164 -2L202 0Z'
@@ -141,7 +92,7 @@ function render(night, chart = false) {
         cloud(540, 81, 146, 2) +
         cloud(1004, 41, 306, 10) +
         cloud(26, 61, 100, 2),
-      `class="wisps" fill="${ink('#fff9e3', '#f3a7a0')}" opacity="${night ? 0.32 : 0.85}"`,
+      `class="wisps" fill="${ink('#fff9e3', '#f3a7a0')}" opacity="${night ? 0.18 : 0.5}"`,
     ),
   )
   // Small deviations between contest samples give the slopes a broken edge.
@@ -182,7 +133,7 @@ function render(night, chart = false) {
         [808, 175],
         [1210, 112],
       ],
-      ink('#dbad89', '#986789'),
+      ink('#d7854c', '#a15b51'),
     ),
   )
   const skyline = [[-10, 270], ...ridge, [1210, 130]]
@@ -198,7 +149,7 @@ function render(night, chart = false) {
     const foot = [x - size * 1.65, y + size]
     const spine = [x - size * 0.27, y + size * 0.46]
     const tip = [x, y - 2]
-    const shade = ink('#ffdbab', '#8fb2ce')
+    const shade = ink('#ffdbab', '#ed956a')
     add(
       path(
         outline([tip, [x - size, y + size * 0.3], foot, [x - 20, y + size * 0.53], spine, tip], 8),
@@ -239,7 +190,7 @@ function render(night, chart = false) {
             ],
             6,
           ),
-          ink('#bdd0c7', '#6391b5'),
+          ink('#bdd0c7', '#9d6663'),
         ),
       )
     }
@@ -316,7 +267,7 @@ function render(night, chart = false) {
       [1032, 177],
       [1210, 126],
     ],
-    ink('#347079', '#253758'),
+    ink('#2f5253', '#192b3b'),
     20,
     4,
   )
@@ -345,7 +296,7 @@ function render(night, chart = false) {
       [992, 223],
       [1210, 170],
     ],
-    ink('#24525a', '#152740'),
+    ink('#193636', '#11202d'),
     27,
     5,
   )
@@ -357,7 +308,7 @@ function render(night, chart = false) {
       [1008, 190],
       [1210, 165],
     ],
-    ink('#24525a', '#152740'),
+    ink('#193636', '#11202d'),
     14,
     5,
   )
@@ -440,11 +391,12 @@ function render(night, chart = false) {
       `fill="${pine}"`,
     ),
   )
-  // The grain stays still as the train moves.
-  add(
-    '<rect width="100%" height="100%" filter="url(#paper)" opacity=".13" style="mix-blend-mode:soft-light"/>',
-  )
-  if (chart) add(plot())
+  // Drafting layer is clipped to the wake of the passing train.
+  if (!chart) {
+    add('<clipPath id="reveal"><rect class="scan" x="-1250" width="1250" height="338"/></clipPath>')
+    add(group(plot(night), 'class="sheet" clip-path="url(#reveal)"'))
+  }
+  if (chart) add(plot(night))
   add('</svg>')
   return out.join('\n') + '\n'
 }
@@ -494,38 +446,51 @@ function train(night, chart) {
   )
 }
 
-function plot() {
-  const label = (x, y, s, size = 22) =>
-    `<text x="${x}" y="${y}" font-size="${size}" fill="#fff" font-family="monospace" font-weight="bold">${s}</text>`
+function plot(night) {
+  const ink = night ? '#fff0c4' : '#142d37'
+  const accent = night ? '#ff914d' : '#ac3215'
+  const label = (x, y, s, size = 24, c = ink) =>
+    `<text x="${x}" y="${y}" font-size="${size}" fill="${c}" font-family="monospace" font-weight="bold">${s}</text>`
+  const trace = 'M' + ridge.join('L')
+  const grid =
+    repeat(56, (i) => 'M' + (50 + i * 20) + ' 0v338') +
+    repeat(17, (i) => 'M0 ' + (8 + i * 20) + 'h1200')
   return (
-    rect(0, 0, 1200, 338, '#081126bf') +
-    line('M50 220H1150M50 133H1150M50 307H1150', '#ffffff40') +
-    line('M' + ridge.join('L'), '#ffffff6b', 3) +
-    path(
-      'M' + ridge.join('L'),
-      'none',
-      ' stroke="#ffe089" stroke-width="4" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" class="trace"',
-    ) +
+    group(rect(0, 0, 1200, 338, night ? '#071826' : '#ffefd0'), 'opacity=".79"') +
+    group(line(grid, ink, 0.75), 'opacity=".15"') +
+    group(line('M890 0V198M0 48H1200', accent, 1.5), 'stroke-dasharray="5 5" opacity=".8"') +
     group(
-      ridge.map(([x, y]) => dot(x, y, 4, '#fff4cd')).join('') +
-        dot(890, 48, 9, '#ffc454') +
-        label(810, 35, '1642', 28) +
-        label(34, 303, '367') +
-        label(1103, 70, '1404') +
-        label(50, 58, 'CODEFORCES  /  56 CONTESTS') +
-        label(922, 304, 'ROUNDS 916–1112'),
-      'class="points"',
-    )
+      repeat(9, (i) =>
+        path(
+          trace + 'V225H50Z',
+          'none',
+          ` transform="translate(${3 * i} ${8 * i + 8})" stroke="${ink}"`,
+        ),
+      ),
+      'opacity=".17"',
+    ) +
+    line(trace, ink, 3.6) +
+    ridge.map(([x, y]) => dot(x, y, 4.5, ink)).join('') +
+    dot(890, 48, 14, accent) +
+    dot(890, 48, 5, ink) +
+    label(797, 35, '1642', 32, ink) +
+    label(1105, 36, '1404') +
+    label(28, 306, '367') +
+    label(45, 83, 'CODEFORCES', 27) +
+    label(45, 111, '56 contests', 20) +
+    label(470, 307, 'ROUNDS 916–1112', 23)
   )
 }
 
 for (const [name, night, chart] of [
-  ['day', false],
-  ['night', true],
-  ['ratings', true, true],
+  ['orbit-day', false],
+  ['orbit-night', true],
+  ['orbit-ratings', true, true],
 ]) {
   writeFileSync(
     new URL('../assets/railway-' + name + '.svg', import.meta.url),
     render(night, chart),
   )
 }
+
+writeFileSync(new URL('../assets/window.svg', import.meta.url), windowSeat(train(true, true)))
